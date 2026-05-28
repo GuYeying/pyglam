@@ -1,0 +1,26 @@
+[package]
+name = "pyglam"
+version = "0.1.0"
+edition = "2024"
+
+description = "Python bindings for glam."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/GuYeying/pyglam"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[lib]
+name = "pyglam"
+crate-type = ["cdylib"]
+
+[dependencies]
+glam = "0.32.1"
+pyo3 = "0.28.3"
+
+[profile.release]
+opt-level = "z"        # 最小体积优化
+lto = "thin"           # 稳定可用，不报错
+codegen-units = 1
+strip = true           # 自动剥除符号（有效）
+panic = "abort"
+debug = false
+incremental = false
